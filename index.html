@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Abdulmalek Aldarwish - Backend & AI Automation Engineer. Graduate of Noroff University, specializing in intelligent business systems and scalable backend solutions." />
+    <title>Abdulmalek Aldarwish | AI Automation Engineer</title>
+    <style>
+      body { margin: 0; background-color: #050510; }
+      #preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #050510;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 0.8s ease-out, visibility 0.8s;
+      }
+      .loader-circle {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+      }
+      .loader-ring {
+        width: 100%;
+        height: 100%;
+        border: 3px solid transparent;
+        border-top: 3px solid #00f3ff;
+        border-radius: 50%;
+        animation: spin 1.5s linear infinite;
+      }
+      .loader-ring-inner {
+        position: absolute;
+        top: 10px; left: 10px; right: 10px; bottom: 10px;
+        border: 3px solid transparent;
+        border-top: 3px solid #bc13fe;
+        border-radius: 50%;
+        animation: spin-reverse 2s linear infinite;
+      }
+      .loader-text {
+        font-family: 'Courier New', Courier, monospace; /* Default Tech Font */
+        color: #00f3ff;
+        font-size: 1rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-weight: bold;
+      }
+      .loader-text.arabic {
+        font-family: 'Segoe UI', 'Tahoma', 'Geneva', Verdana, sans-serif; /* Clean Modern Arabic */
+        letter-spacing: 0;
+        font-size: 1.1rem;
+      }
+      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+      @keyframes spin-reverse { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+      .preloader-hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-0o0Gn-5j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DPfpFlMR.css">
+  </head>
+  <body>
+    <div id="preloader">
+      <div class="loader-circle">
+        <div class="loader-ring"></div>
+        <div class="loader-ring-inner"></div>
+      </div>
+      <div id="preloader-text" class="loader-text">Initializing AI Systems...</div>
+    </div>
+    <div id="root"></div>
+    <script>
+      // Language Detection for Preloader
+      (function() {
+        try {
+          const storedLang = localStorage.getItem('language') || 'en';
+          const textEl = document.getElementById('preloader-text');
+          
+          if (storedLang === 'no') {
+            textEl.innerText = "Initialiserer AI-systemer...";
+          } else if (storedLang === 'ar') {
+            textEl.innerText = "جاري تشغيل الأنظمة الذكية...";
+            textEl.classList.add('arabic');
+            // Ensure RTL direction for preloader if needed, though centered text is fine.
+          } else {
+            textEl.innerText = "Initializing AI Systems...";
+          }
+        } catch (e) {
+          console.error("Preloader language detection failed:", e);
+        }
+      })();
+
+      // Fade out on load
+      window.addEventListener('load', () => { 
+        setTimeout(() => {
+          document.getElementById('preloader').classList.add('preloader-hidden');
+        }, 1500); // 1.5s Initial delay for effect
+      });
+    </script>
+  </body>
+</html>
